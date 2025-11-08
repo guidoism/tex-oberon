@@ -8612,11 +8612,11 @@ shreg <= {shreg[30:24], MISO, shreg[22:16], shreg[31],
 
 A controller for a raster scan display feeds data from memory to the display. The data area in memory is called \emph{frame buffer}. It contains a fixed number of bits for each pixel on the screen. In this case, there is exactly one bit per pixel, signalling black or white. For a 1024 \times\ 768 pixel display area, 96 \KB are required.
 
-The pixel position on the display is not determined by an address. Instead, data are received by rhe display purely sequentially, and the position is indirectly determined by two synchronization signals, \emph{hsync} (for horizontal sync) at the end of each line, and \emph{vsync} (for vertical sync) at the end of every frame. This scheme originates from cathode ray tube (\acro{CRT}) monitors, where an electron beam is sweeping the screen. It is deflected by magnetic fields, which require some time to sweep back. The timing with retrace periods was retained for \acro{LCD} displays as a legacy.
+The pixel position on the display is not determined by an address. Instead, data are received by the display purely sequentially, and the position is indirectly determined by two synchronization signals, \emph{hsync} (for horizontal sync) at the end of each line, and \emph{vsync} (for vertical sync) at the end of every frame. This scheme originates from cathode ray tube (\acro{CRT}) monitors, where an electron beam is sweeping the screen. It is deflected by magnetic fields, which require some time to sweep back. The timing with retrace periods was retained for \acro{LCD} displays as a legacy.
 
 The heart of the controller consists of a data buffer (32 bits) fed from memory and shifted out bit by bit to the display, and of two counters \code{hcnt} and \code{vcnt}, representing the horizontal and vertical coordinates.The memory word address is derived from \code{hcnt} and \code{vcnt}:
 $$vidadr = (hcnt DIV 32) + (vcnt * 32) + org$$
-Every line consists of 1024 pixels (32 words). The challenge is to find a design with as few registers and comparators as possible. There are two signals for suppressing video data: \code{hblank}, \code{vblank}. They are needed for turning the light off durich retrace.
+Every line consists of 1024 pixels (32 words). The challenge is to find a design with as few registers and comparators as possible. There are two signals for suppressing video data: \code{hblank}, \code{vblank}. They are needed for turning the light off during retrace.
 
 \figure{pdfs/fig-17.10.png}{4.4in}{17.10}{Synchronization and blanking signals}
 
